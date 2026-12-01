@@ -79,14 +79,14 @@ issue linked in the comment.
 
 ## Commit messages
 
-This project follows [Conventional Commits 1.0](https://www.conventionalcommits.org):
+One line, prefixed by the package or area the commit touches:
 
 ```
-<type>(<scope>): <short summary>
+<area>: <short summary>
 ```
 
-Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `chore`, `perf`.
-The body explains the why, not the what.
+Areas: `core`, `passkey`, `stellar-root`, `ledger-sync`, `docs`, `ci`. A commit
+does one thing. Add a body only when the reason is not clear from the change.
 
 ---
 
