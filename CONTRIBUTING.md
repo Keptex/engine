@@ -64,6 +64,9 @@ be UK English.
 
 ## The green bar
 
+Prerequisites: Node.js 20 or later and pnpm 9.15.4 (the version pinned in
+`package.json`). Install once with `pnpm install --frozen-lockfile`.
+
 Before any change lands:
 
 ```bash
