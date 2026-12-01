@@ -19,8 +19,10 @@ anyone can verify.
 > repository are implemented and unit-tested, but Keptex as a product is still
 > being built. The user-facing applications, the encrypted vault, the wallet
 > connectors, the sync relayer and a third-party security audit are **not** part
-> of this repository. Nothing is deployed on a Stellar network yet and Keptex has
-> no users yet. See [Roadmap](#roadmap) below for what remains.
+> of this repository. The Ledger Sync contract runs on the Stellar testnet only,
+> with demonstration writes ([Keptex/sync-registry](https://github.com/Keptex/sync-registry));
+> nothing is on mainnet and Keptex has no users yet. See [Roadmap](#roadmap)
+> below for what remains.
 
 ---
 
@@ -224,8 +226,9 @@ shippable product is substantial and is tracked privately, but the broad strokes
 - **Wallet connectors** for the Stellar ecosystem: Stellar Wallets Kit, Varial
   (formerly Freighter) through Freighter Connect, and an embedded wallet through
   Privy.
-- **Ledger Sync in production**: deployment of the contract on testnet then
-  mainnet, the sync relayer and the RPC reads in the clients.
+- **Ledger Sync in production**: deployment of the contract on mainnet (it has
+  been on testnet since 2026-11-12), the sync relayer and the RPC reads in the
+  clients.
 - **User-facing surfaces**: browser extension, desktop, and mobile applications.
 - **Distribution**: store submissions, signed artefacts, reproducible builds.
 
