@@ -10,7 +10,9 @@ top of it: the SEP-53 Stellar Root and the Ledger Sync identity, payloads and
 envelope (section 12). This is the engine published in this repository. The
 surrounding product (vault, storage, applications) is out of scope here.
 
-**Last revised:** 2026-11-12 (recovery-code format v2 with a checksum, threat
+**Last revised:** 2026-12-01 (section 3: `policyRefusal`, which refuses a new or
+changed policy; section 6: pools counted and indexed in UTF-16 code units).
+No derivation and no vector changed. 2026-11-12: recovery-code format v2 with a checksum, threat
 model of the second-factor mode in section 11.1, intermediate values in the
 vectors). 2026-11-11: section 12 added; the readable signing message of
 section 4 and the second-factor mode were already in the private repository
@@ -138,6 +140,29 @@ Validation rules (enforced before derivation; throws `KeptexError('INVALID_POLIC
 - If `special` is `true`, `allowedSpecial` must be non-empty
 - After `excludedChars` is applied, every enabled class must retain at least one character
 - `length` must be greater than or equal to the number of enabled classes
+
+### Refusal of a new or changed policy
+
+`policyRefusal(policy, stored?)` tells an application whether to refuse a policy
+before storing it, as the policy of a new entry or as the changed policy of an
+existing entry. `derivePassword` does not call it, so a policy it refuses still
+derives. The checks run in this order, and the first that applies gives the
+result:
+
+1. `policy` is not an object: `SPECIAL_NOT_A_STRING`.
+2. `stored` is given and `policy` equals it field by field: `null`. Saving an
+   entry again without changing its policy is not an edit.
+3. `allowedSpecial` is not a string: `SPECIAL_NOT_A_STRING`.
+4. `allowedSpecial` holds a UTF-16 surrogate unit (U+D800 to U+DFFF), that is a
+   character outside the Basic Multilingual Plane, such as an emoji, or a lone
+   surrogate: `SPECIAL_NOT_BMP`.
+5. Otherwise: `null`.
+
+`allowedSpecial` is checked even when `special` is off, because the class uses
+it once `special` is turned on. Rule 4 exists because generation draws one
+UTF-16 code unit at a time (section 6): from such a set it can draw half of a
+surrogate pair, and the password is then not a well-formed string. Entries
+stored with such a set keep their policy and their password.
 
 ---
 
@@ -377,6 +402,18 @@ for i in (len(chars), 1) downto 1:
 
 password = join(chars)
 ```
+
+### Unit of the character pools
+
+Pools are sequences of UTF-16 code units. `len` counts code units, `cls[i]` is
+the code unit at index `i` (from 0), and `pool \ excluded` drops each code unit
+of the pool that equals a character of `excludedChars`, so a character of
+`excludedChars` outside the Basic Multilingual Plane drops nothing. An
+implementation in a language that counts Unicode scalar values or grapheme
+clusters has to work on UTF-16 code units, or it derives other passwords from a
+pool that holds such a character. `policyRefusal` keeps these characters out of
+new and changed policies (section 3); a stored policy that holds them still
+derives by code unit.
 
 The shuffle ensures the required-class characters are not always at the front.
 
