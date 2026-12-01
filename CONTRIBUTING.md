@@ -3,12 +3,13 @@
 Thank you for considering a contribution. This repository contains the Keptex
 derivation engine, `@keptex/core` and `@keptex/passkey`, and its Stellar layer,
 `@keptex/stellar-root` and `@keptex/ledger-sync`, source-available under the
-[PolyForm Noncommercial License 1.0.0](LICENSE). Security review and contributions
-to the algorithm are especially welcome.
+[PolyForm Noncommercial License 1.0.0](LICENSE). Security review and feedback on
+the algorithm are especially welcome.
 
-Note: contributions are accepted under a Contributor License Agreement so the
-project can offer commercial integration licences. By opening a pull request you
-agree to those terms.
+Pull requests are not accepted yet. Contributions will need a Contributor License
+Agreement, so that the project can offer commercial integration licences, and
+that agreement is not published yet. Until it is, issues are welcome, and
+security reports go through [SECURITY.md](SECURITY.md).
 
 ---
 
