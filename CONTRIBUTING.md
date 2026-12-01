@@ -92,7 +92,10 @@ does one thing. Add a body only when the reason is not clear from the change.
 
 ## Branch and pull-request flow
 
-1. Branch from `main` using `<type>/<short-slug>` (e.g. `fix/passkey-rotation-counter`).
+Maintainers push small changes directly to `main`, and the CI runs on every push.
+Once the CLA is published, contributions from outside follow this flow:
+
+1. Branch from `main` using `<area>/<short-slug>` (e.g. `passkey/rotation-counter`).
 2. Keep pull requests small and focused: one thing per PR.
 3. Run the green bar locally before opening the PR.
 4. Algorithm-touching changes (any of the four packages) get extra scrutiny;
