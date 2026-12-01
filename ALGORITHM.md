@@ -11,7 +11,8 @@ envelope (section 12). This is the engine published in this repository. The
 surrounding product (vault, storage, applications) is out of scope here.
 
 **Last revised:** 2026-12-01 (section 3: `policyRefusal`, which refuses a new or
-changed policy; section 6: pools counted and indexed in UTF-16 code units).
+changed policy; section 6: pools counted and indexed in UTF-16 code units, bounds of the
+shuffle loop).
 No derivation and no vector changed. 2026-11-12: recovery-code format v2 with a checksum, threat
 model of the second-factor mode in section 11.1, intermediate values in the
 vectors). 2026-11-11: section 12 added; the readable signing message of
@@ -396,7 +397,7 @@ while len(chars) < policy.length:
     chars.push( allChars[ stream.nextIndex(len(allChars)) ] )
 
 # deterministic Fisher-Yates shuffle
-for i in (len(chars), 1) downto 1:
+for i from len(chars) - 1 down to 1:
     j = stream.nextIndex(i + 1)
     swap chars[i], chars[j]
 
