@@ -3,9 +3,10 @@
 **Reference implementation of the Keptex deterministic credential derivation engine.**
 
 Keptex derives passwords and WebAuthn passkeys on demand from a cryptographic
-wallet signature. Nothing is stored, nothing is synced: connect the same wallet
-on a new device and every credential reappears. The wallet is the only secret in
-the system.
+wallet signature. No site password and no passkey private key is stored: each is
+recomputed on the device when it is needed. Connect the same wallet on a new
+device, with the recovery code if the second-factor mode is on, and the same
+credentials are derived again.
 
 This repository contains the **derivation engine**: the pure algorithm that turns
 a wallet signature into a per-service password or a per-site passkey, and the

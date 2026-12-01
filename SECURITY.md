@@ -36,8 +36,9 @@ here.
 ## Threat model summary
 
 Keptex assumes the user controls a cryptographic wallet (imported or native) and
-the device the engine runs on. The wallet's signing key is the only secret in the
-system; the engine stores no secret material at rest. Passwords and passkey
+the device the engine runs on. In the default mode the wallet's signing key is the
+only secret; the optional second-factor mode adds a 256-bit secret key (below).
+The engine stores no secret material at rest. Passwords and passkey
 private keys are re-derived per use from a 64-byte `userKey` held in RAM for the
 session. The `userKey` is derived once per session via PBKDF2 (100 000 iterations)
 over a wallet signature for imported wallets, or via HKDF over the BIP-39 seed for
