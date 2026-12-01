@@ -26,5 +26,8 @@ export {
 
 export { derivePassword, derivePasswordFromUserKey } from './password.js'
 
+export { policyRefusal } from './policy.js'
+export type { PolicyRefusal } from './policy.js'
+
 export { WalletSigner } from './signers/index.js'
 export type { WalletSignerOptions } from './signers/index.js'

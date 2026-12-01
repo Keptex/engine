@@ -34,8 +34,9 @@ Top-level exports from `@keptex/core`:
 | `WalletSigner` | class | Convenience wrapper around an `(address, signMessage)` pair. |
 | `SCOPES` | constant | Domain separators used in Phase 1: `authentication` and `secretKey`, plus two reserved labels (`identification`, `recovery`) that no derivation uses yet. |
 | `DEFAULT_POLICY` | constant | Default `PasswordPolicy` (length 21, all classes enabled). |
+| `policyRefusal(policy, stored?)` | function | Whether to refuse a new or changed policy before storing it: `'SPECIAL_NOT_A_STRING'`, `'SPECIAL_NOT_BMP'` (a character outside the Basic Multilingual Plane in `allowedSpecial`) or `null` when accepted. The derivation does not call it. See section 3 of [ALGORITHM.md](../../ALGORITHM.md). |
 | `KeptexError` | class | Typed error with `code: KeptexErrorCode`. |
-| Types | type | `Signer`, `ImportedWalletSigner`, `NativeWalletSigner`, `WalletChain`, `SignerType`, `PasswordPolicy`, `DerivePasswordOptions`, `DerivePasswordResult`, `WalletSignerOptions`, `KeptexErrorCode`. |
+| Types | type | `Signer`, `ImportedWalletSigner`, `NativeWalletSigner`, `WalletChain`, `SignerType`, `PasswordPolicy`, `DerivePasswordOptions`, `DerivePasswordResult`, `WalletSignerOptions`, `KeptexErrorCode`, `PolicyRefusal`. |
 
 Sub-path `@keptex/core/testing` exports `MockImportedSigner` and `MockNativeSigner`, useful in tests and for generating new vectors, **never** bundled in production.
 
