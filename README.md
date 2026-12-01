@@ -125,7 +125,7 @@ so that a new device can restore that list from the ledger alone.
 ```mermaid
 flowchart TD
     subgraph PathA["Path A, imported wallet"]
-        Wallet["Wallet (Freighter / others)"]
+        Wallet["Wallet (Varial / others)"]
         Sign["wallet.sign(message)"]
         PBKDF2["PBKDF2-SHA-256<br/>(signature, id, 100k iter, 64 bytes)"]
         Wallet --> Sign --> PBKDF2
