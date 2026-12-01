@@ -179,12 +179,12 @@ derivation; `@keptex/passkey` is its peer, deriving passkeys on that same base.
 
 | Package | Role | Runtime dependencies | Tests | Licence |
 |---|---|---|---|---|
-| `@keptex/core` | Shared base (`userKey` + `Signer` + types) + **password** derivation + second-factor mode | none (Web Crypto only) | 110 | PolyForm NC |
+| `@keptex/core` | Shared base (`userKey` + `Signer` + types) + **password** derivation + second-factor mode | none (Web Crypto only) | 129 | PolyForm NC |
 | `@keptex/passkey` | **Passkey** derivation (Ed25519 / ES256, COSE), on the shared base | `@noble/curves`, `@keptex/core` | 53 | PolyForm NC |
 | `@keptex/stellar-root` | SEP-53 **Stellar Root**: strict verification, signature normalisation, determinism checks, SEP-23 strkeys | `@noble/curves` 1.9.7, `@noble/hashes` 1.8.0 (exact), `@keptex/core` | 354 | PolyForm NC |
-| `@keptex/ledger-sync` | **Ledger Sync** client: Ledger Identity, signed payloads, sync envelope, sequence | `@noble/ciphers` 1.3.0, `@noble/curves` 1.9.7, `@noble/hashes` 1.8.0 (exact), `@keptex/stellar-root` | 74 | PolyForm NC |
+| `@keptex/ledger-sync` | **Ledger Sync** client: Ledger Identity, signed payloads, sync envelope, sequence | `@noble/ciphers` 1.3.0, `@noble/curves` 1.9.7, `@noble/hashes` 1.8.0 (exact), `@keptex/stellar-root` | 82 | PolyForm NC |
 
-The test counts are those of 2026-11-11.
+The test counts are those of 2026-12-01.
 
 ## Quick start
 
