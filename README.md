@@ -234,7 +234,7 @@ shippable product is substantial and is tracked privately, but the broad strokes
 - **Distribution**: store submissions, signed artefacts, reproducible builds.
 
 The architecture of this work is described in the
-[Keptex documentation](https://github.com/Keptex/docs). Contributions and security
+[Keptex documentation](https://github.com/Keptex/docs). Issues and security
 review of the packages in this repository are especially welcome at this stage.
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
